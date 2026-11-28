@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Shaimaa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* القلوب المتطايرة في الخلفية */
+  .bg-heart {
+    position: absolute; color: #ffb6c1; opacity: 0.6; font-size: 1.5rem;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+    50% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+  }
+
+  /* إطار الموبايل */
+  .phone {
+    width: 100%; max-width: 400px; height: 100vh; max-height: 850px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    border-radius: 45px;
+    border: 10px solid #e0e0e0;
+    z-index: 10;
+  }
+  @media (max-width: 500px) {
+    body { background: #fff; }
+    .phone { max-height: 100vh; border-radius: 0; border: none; width: 100%; height: 100vh; box-shadow: none; }
+  }
+
+  /* شريط الحالة العلوي */
+  .status-bar {
+    display: flex; justify-content: space-between; padding: 15px 25px;
+    font-size: 0.8rem; font-weight: 700; color: #333; z-index: 100;
+    position: absolute; top: 0; left: 0; right: 0;
+  }
+  .notch {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 30px; background: #000;
+    border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; z-index: 101;
+  }
+
+  /* شاشات الموبايل */
+  .screen {
+    flex: 1; display: none; flex-direction: column;
+    padding: 60px 25px 30px;
+    background: linear-gradient(180deg, #fef6f8 0%, #fcecf2 100%);
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    transition: opacity 0.5s ease;
+  }
+  .screen.active { display: flex; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+  /* --- الشاشة الأولى: المكالمة --- */
+  #screen-call { align-items: center; justify-content: space-between; padding-bottom: 50px; }
+  .call-info { text-align: center; margin-top: 40px; }
+  .call-info .type { font-size: 0.8rem; color: #888; letter-spacing: 2px; margin-bottom: 20px; text-transform: uppercase; font-weight: 700; }
+  .call-avatar {
+    width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px;
+    background: url('magdy.jpg') center/cover, #ccc;
+    border: 3px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .call-avatar::after {
+    content: '❤️'; position: absolute; bottom: 0; right: 0; background: #fff;
+    border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  .call-name { font-family: 'Playfair Display', serif; font-size: 2rem; color: #333; margin-bottom: 5px; }
+  .call-sub { font-size: 0.9rem; color: #888; margin-bottom: 20px; }
+  .waveform { display: flex; justify-content: center; gap: 3px; align-items: center; height: 20px; margin-bottom: 40px; }
+  .waveform span { display: block; width: 3px; background: #ff6b9d; border-radius: 3px; animation: wave 1.5s ease-in-out infinite; }
+  .waveform span:nth-child(2n) { animation-delay: 0.2s; }
+  .waveform span:nth-child(3n) { animation-delay: 0.4s; }
+  @keyframes wave { 0%, 100% { height: 5px; } 50% { height: 20px; } }
+
+  .call-actions { display: flex; gap: 60px; }
+  .btn-call {
+    width: 70px; height: 70px; border-radius: 50%; border: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: #fff; cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+  }
+  .btn-call:active { transform: scale(0.9); }
+  .btn-decline { background: #ff4757; }
+  .btn-answer { background: #2ed573; animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(46, 213, 115, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); } }
+
+  /* --- الشاشة الثانية: الباسورد --- */
+  #screen-lock { align-items: center; }
+  .lock-icon { font-size: 2rem; color: #ff6b9d; margin-top: 30px; margin-bottom: 15px; }
+  .lock-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #333; margin-bottom: 5px; text-align: center; }
+  .lock-sub { font-size: 0.85rem; color: #888; margin-bottom: 30px; text-align: center; }
+  .dots { display: flex; gap: 15px; margin-bottom: 40px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #333; transition: background 0.2s; }
+  .dot.filled { background: #333; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px 25px; width: 100%; max-width: 280px; }
+  .key {
+    width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.8); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    font-size: 1.5rem; color: #333; font-weight: 300;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: background 0.2s;
+  }
+  .key:active { background: rgba(255,255,255,0.9); }
+  .key .letters { font-size: 0.6rem; letter-spacing: 1px; color: #888; margin-top: 2px; }
+  .key-empty { background: transparent; border: none; box-shadow: none; cursor: default; }
+  .key-icon { font-size: 1.2rem; color: #888; cursor: pointer; }
+  .error-msg { color: #ff4757; font-size: 0.8rem; margin-top: 15px; display: none; }
+
+  /* --- الشاشة الثالثة: المحتوى --- */
+  #screen-content { padding: 0; overflow-y: auto; overflow-x: hidden; }
+  .content-header { padding: 60px 25px 20px; text-align: center; }
+  .content-header h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #333; line-height: 1.1; margin-bottom: 10px; }
+  .content-header p { font-size: 0.9rem; color: #888; }
+  
+  .card { background: rgba(255,255,255,0.7); border-radius: 20px; padding: 20px; margin: 15px 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); }
+  .card-title { font-size: 0.7rem; font-weight: 700; color: #888; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .card-text { font-size: 1.1rem; color: #333; line-height: 1.6; }
+  .card-text p { margin-bottom: 10px; }
+
+  .countdown { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+  .time-box { background: #fff; border-radius: 15px; padding: 10px 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; min-width: 60px; }
+  .time-box .num { font-size: 1.5rem; font-weight: 700; color: #ff6b9d; }
+  .time-box .label { font-size: 0.65rem; color: #888; margin-top: 2px; }
+
+  /* شعار أسفل الشاشة */
+  .footer { text-align: center; padding: 20px; font-size: 0.7rem; color: #aaa; letter-spacing: 2px; }
+  
+  /* تنبيه الصوت */
+  #audio-warning {
+    position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(255, 71, 87, 0.9); color: white; padding: 10px 20px;
+    border-radius: 20px; font-size: 0.8rem; z-index: 1000;
+    display: none; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  /* تأثيرات الاحتفال (الأنيميشن) */
+  .confetti {
+    position: absolute;
+    width: 10px; height: 10px;
+    background-color: #f00;
+    top: -10px;
+    z-index: 999;
+    border-radius: 50%;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(720deg); }
+  }
+
+  /* حركة دخول الكروت */
+  #screen-content .card, 
+  #screen-content .content-header {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUpFade 0.8s ease forwards;
+  }
+  @keyframes slideUpFade {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* تأخير ظهور العناصر ورا بعضها */
+  #screen-content .content-header { animation-delay: 0.2s; }
+  #screen-content .card:nth-of-type(1) { animation-delay: 0.4s; }
+  #screen-content .card:nth-of-type(2) { animation-delay: 0.6s; }
+  #screen-content .card:nth-of-type(3) { animation-delay: 0.8s; }
+</style>
+</head>
+<body>
+
+  <div id="audio-warning" onclick="enableAudio()">🔊 انقر في أي مكان بالشاشة لتشغيل الصوت</div>
+
+  <!-- إطار الموبايل -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status-bar">
+      <span id="clock">8:25</span>
+      <span>📶 🔋</span>
+    </div>
+
+    <!-- الشاشة 1: المكالمة -->
+    <div class="screen active" id="screen-call">
+      <div class="call-info">
+        <div class="type">INCOMING CALL</div>
+        <div class="call-avatar"></div>
+        <div class="call-name">Magdy</div>
+        <div class="call-sub">Incoming love call</div>
+        <div class="waveform">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="call-actions">
+        <button class="btn-call btn-decline" onclick="alert('مفيش رفض للمكالمة دي 😂❤️')">✖</button>
+        <button class="btn-call btn-answer" onclick="answerCall()">📞</button>
+      </div>
+      <div class="footer">ردي بقولك ❤️</div>
+    </div>
+
+    <!-- الشاشة 2: الباسورد -->
+    <div class="screen" id="screen-lock">
+      <div class="lock-icon">🤍</div>
+      <div class="lock-title">Unlock my heart</div>
+      <div class="lock-sub">Enter our special code</div>
+      
+      <div class="dots">
+        <div class="dot" id="dot0"></div><div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div><div class="dot" id="dot3"></div>
+        <div class="dot" id="dot4"></div><div class="dot" id="dot5"></div>
+      </div>
+      <div class="error-msg" id="error-msg">رقم غلط يا حبيبتي، جربي تاني ❤️</div>
+
+      <div class="keypad">
+        <div class="key" onclick="enterPin('1')">1</div>
+        <div class="key" onclick="enterPin('2')">2<span class="letters">ABC</span></div>
+        <div class="key" onclick="enterPin('3')">3<span class="letters">DEF</span></div>
+        <div class="key" onclick="enterPin('4')">4<span class="letters">GHI</span></div>
+        <div class="key" onclick="enterPin('5')">5<span class="letters">JKL</span></div>
+        <div class="key" onclick="enterPin('6')">6<span class="letters">MNO</span></div>
+        <div class="key" onclick="enterPin('7')">7<span class="letters">PQRS</span></div>
+        <div class="key" onclick="enterPin('8')">8<span class="letters">TUV</span></div>
+        <div class="key" onclick="enterPin('9')">9<span class="letters">WXYZ</span></div>
+        <div class="key key-empty"></div>
+        <div class="key" onclick="enterPin('0')">0</div>
+        <div class="key key-icon" onclick="deletePin()">⌫</div>
+      </div>
+      <div class="footer">A little code, a lot of love</div>
+    </div>
+
+    <!-- الشاشة 3: المحتوى والرسالة -->
+    <div class="screen" id="screen-content">
+      <div class="content-header">
+        <p style="font-size:0.7rem; letter-spacing:2px; margin-bottom:10px; color:#aaa;">YOU MADE IT 🤍</p>
+        <h1>Hey,<br>beautiful.</h1>
+        <p>I saved a little piece of my heart for you.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">JUST A REMINDER</div>
+        <div class="card-text" style="text-align:center; color:#ff6b9d; font-weight:700;">You are loved. So much. ❤️</div>
+      </div>
+
+      <!-- العدّاد -->
+      <div class="card" style="text-align:center;">
+        <div class="card-title">COUNTDOWN TO 29/11</div>
+        <div class="countdown">
+          <div class="time-box"><div class="num" id="days">0</div><div class="label">يوم</div></div>
+          <div class="time-box"><div class="num" id="hours">0</div><div class="label">ساعة</div></div>
+          <div class="time-box"><div class="num" id="minutes">0</div><div class="label">دقيقة</div></div>
+          <div class="time-box"><div class="num" id="seconds">0</div><div class="label">ثانية</div></div>
+        </div>
+      </div>
+
+      <!-- الرسالة -->
+      <div class="card">
+        <div class="card-title">A NOTE FOR YOU</div>
+        <div class="card-text">
+          <p>حبيبتي وكل حياتي <b>شيماء</b>،</p>
+          <p>كل سنة وانتي طيبة يا أجمل حاجة حصلتلي في حياتي. النهاردة عيد ميلادك، وأنا بعيد عنك بالجسم، بس والله قلبي وعقلي معاكي.</p>
+          <p>انتي مش بس حبيبتي، انتي البنت اللي بحبها وبضحك معاها. وجودك في حياتي هو أحلى حاجة، وكل يوم بيعدي وأنا بحبك أكتر.</p>
+          <p>بتمنى من كل قلبي إن السنة دي تكون سعيدة عليكي وتحققي كل أحلامك. وأتمنى كمان إن السنة الجاية تكون أحلى سنة، ونكون مع بعض في بيتنا، ونحتفل سوا كل سنة. ❤️</p>
+          <p>كل سنة وانتي حبيبتي، وصاحبتي، وكل دنيتي. وعقبال ما نحتفل مع بعض كل سنة على خير. ❤️</p>
+          <p style="text-align:left; font-family:'Playfair Display',serif; font-style:italic; margin-top:15px;">yours, always</p>
+        </div>
+      </div>
+      
+      <div class="footer">MADE WITH LOVE ❤️ MADE FOR YOU</div>
+    </div>
+
+    <!-- الأصوات في الخلفية -->
+    <audio id="song" loop>
+      <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="ringtone" loop>
+      <source src="ring.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+<script>
+  const song = document.getElementById('song');
+  const ringtone = document.getElementById('ringtone');
+  const audioWarning = document.getElementById('audio-warning');
+
+  // تشغيل الرنة تلقائي عند فتح الصفحة
+  window.onload = function() {
+    let playPromise = ringtone.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        audioWarning.style.display = 'block';
+      });
+    }
+  };
+
+  document.body.addEventListener('click', function() {
+    if(audioWarning.style.display === 'block') {
+      audioWarning.style.display = 'none';
+      ringtone.play();
+    }
+  });
+
+  function updateClock() {
+    const now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes();
+    document.getElementById('clock').textContent = `${h}:${m < 10 ? '0'+m : m}`;
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // الرد على المكالمة
+  function answerCall() {
+    ringtone.pause(); 
+    ringtone.currentTime = 0;
+    document.getElementById('screen-call').classList.remove('active');
+    document.getElementById('screen-lock').classList.add('active');
+  }
+
+  // الباسورد
+  let pin = '';
+  const correctPin = '291198';
+  const totalDots = 6;
+
+  function enterPin(num) {
+    if (pin.length < totalDots) {
+      pin += num;
+      updateDots();
+      if (pin.length === totalDots) {
+        setTimeout(checkPin, 300);
+      }
+    }
+  }
+
+  function deletePin() {
+    pin = pin.slice(0, -1);
+    updateDots();
+    document.getElementById('error-msg').style.display = 'none';
+  }
+
+  function updateDots() {
+    for (let i = 0; i < totalDots; i++) {
+      const dot = document.getElementById('dot' + i);
+      if (i < pin.length) dot.classList.add('filled');
+      else dot.classList.remove('filled');
+    }
+  }
+
+  function checkPin() {
+    if (pin === correctPin) {
+      // 1. إخفاء شاشة الباسورد
+      document.getElementById('screen-lock').classList.remove('active');
+      
+      // 2. إظهار شاشة المحتوى
+      document.getElementById('screen-content').classList.add('active');
+
+      // 3. تشغيل أغنية عيد الميلاد تلقائي
+      song.play().catch(e => console.log("محتاج تفاعل لتشغيل الصوت"));
+
+      // 4. إطلاق الاحتفال (Confetti)
+      launchConfetti();
+
+    } else {
+      document.getElementById('error-msg').style.display = 'block';
+      pin = '';
+      updateDots();
+    }
+  }
+
+  // دالة الاحتفال
+  function launchConfetti() {
+    const colors = ['#ff6b9d', '#ffd93d', '#2ed573', '#1e90ff', '#ff4757'];
+    for (let i = 0; i < 60; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      confetti.style.width = Math.random() * 8 + 5 + 'px';
+      confetti.style.height = Math.random() * 8 + 5 + 'px';
+      document.body.appendChild(confetti);
+      
+      // مسح العنصر بعد ما يخلص
+      setTimeout(() => confetti.remove(), 4000);
+    }
+  }
+
+  // العدّاد التنازلي
+  function updateCountdown() {
+    const now = new Date();
+    let target = new Date(now.getFullYear(), 10, 29); 
+    if (now > target && now.getDate() !== 29) { 
+        if (now.getMonth() === 10 && now.getDate() > 29) {
+            target = new Date(now.getFullYear() + 1, 10, 29);
+        }
+    }
+    if (now.getMonth() === 10 && now.getDate() === 29) {
+        target = now; 
+    }
+
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '🎂';
+      document.getElementById('hours').textContent = '🎉';
+      document.getElementById('minutes').textContent = '❤️';
+      document.getElementById('seconds').textContent = '🎈';
+      return;
+    }
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    document.getElementById('days').textContent = d;
+    document.getElementById('hours').textContent = h;
+    document.getElementById('minutes').textContent = m;
+    document.getElementById('seconds').textContent = s;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // قلوب الخلفية
+  for(let i=0; i<10; i++) {
+    let heart = document.createElement('div');
+    heart.className = 'bg-heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+    document.body.appendChild(heart);
+  }
+</script>
+</body>
+</html>
